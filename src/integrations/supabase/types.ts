@@ -14,7 +14,165 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      chat_messages: {
+        Row: {
+          content: string
+          created_at: string
+          id: string
+          role: string
+          user_id: string
+        }
+        Insert: {
+          content: string
+          created_at?: string
+          id?: string
+          role: string
+          user_id: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          id?: string
+          role?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      daily_logs: {
+        Row: {
+          created_at: string
+          id: string
+          log_date: string
+          notes: string | null
+          updated_at: string
+          user_id: string
+          water_ml: number
+          workout_completed: boolean
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          log_date?: string
+          notes?: string | null
+          updated_at?: string
+          user_id: string
+          water_ml?: number
+          workout_completed?: boolean
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          log_date?: string
+          notes?: string | null
+          updated_at?: string
+          user_id?: string
+          water_ml?: number
+          workout_completed?: boolean
+        }
+        Relationships: []
+      }
+      fitness_intake: {
+        Row: {
+          created_at: string
+          days_per_week: number | null
+          equipment: string | null
+          goal: string | null
+          id: string
+          notes: string | null
+          protein_intake: boolean | null
+          updated_at: string
+          user_id: string
+          water_goal_ml: number | null
+        }
+        Insert: {
+          created_at?: string
+          days_per_week?: number | null
+          equipment?: string | null
+          goal?: string | null
+          id?: string
+          notes?: string | null
+          protein_intake?: boolean | null
+          updated_at?: string
+          user_id: string
+          water_goal_ml?: number | null
+        }
+        Update: {
+          created_at?: string
+          days_per_week?: number | null
+          equipment?: string | null
+          goal?: string | null
+          id?: string
+          notes?: string | null
+          protein_intake?: boolean | null
+          updated_at?: string
+          user_id?: string
+          water_goal_ml?: number | null
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          age: number | null
+          created_at: string
+          fitness_goal: string | null
+          full_name: string | null
+          gender: string | null
+          height_cm: number | null
+          id: string
+          updated_at: string
+          user_id: string
+          weight_kg: number | null
+        }
+        Insert: {
+          age?: number | null
+          created_at?: string
+          fitness_goal?: string | null
+          full_name?: string | null
+          gender?: string | null
+          height_cm?: number | null
+          id?: string
+          updated_at?: string
+          user_id: string
+          weight_kg?: number | null
+        }
+        Update: {
+          age?: number | null
+          created_at?: string
+          fitness_goal?: string | null
+          full_name?: string | null
+          gender?: string | null
+          height_cm?: number | null
+          id?: string
+          updated_at?: string
+          user_id?: string
+          weight_kg?: number | null
+        }
+        Relationships: []
+      }
+      weekly_plans: {
+        Row: {
+          created_at: string
+          id: string
+          plan: Json
+          user_id: string
+          week_start: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          plan: Json
+          user_id: string
+          week_start?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          plan?: Json
+          user_id?: string
+          week_start?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
