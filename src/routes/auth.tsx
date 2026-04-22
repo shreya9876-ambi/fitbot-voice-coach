@@ -61,7 +61,7 @@ function AuthPage() {
       email,
       password,
       options: {
-        emailRedirectTo: `${window.location.origin}/dashboard`,
+        emailRedirectTo: `${window.location.origin}/progress`,
         data: { full_name: name || undefined },
       },
     });
@@ -76,7 +76,7 @@ function AuthPage() {
   const handleGoogle = async () => {
     setBusy(true);
     const result = await lovable.auth.signInWithOAuth("google", {
-      redirect_uri: `${window.location.origin}/dashboard`,
+      redirect_uri: `${window.location.origin}/progress`,
     });
     setBusy(false);
     if (result.error) toast.error(result.error.message ?? "Google sign-in failed");
