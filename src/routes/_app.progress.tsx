@@ -204,10 +204,11 @@ function ProgressPage() {
           </div>
           <div>
             <div className="mb-1 flex items-center justify-between text-xs">
-              <span className="text-muted-foreground">Avg. daily water</span>
-              <span className="font-medium tabular-nums">{weeklyWaterAvg} / {waterGoal} ml ({weeklyWaterPct}%)</span>
+              <span className="text-muted-foreground">Consistency rate</span>
+              <span className="font-medium tabular-nums">{Math.round((daysActive / 30) * 100)}%</span>
             </div>
-            <Progress value={weeklyWaterPct} className="h-2" />
+            <Progress value={Math.round((daysActive / 30) * 100)} className="h-2" />
+            <p className="mt-1 text-xs text-muted-foreground">{daysActive} active days in the last 30</p>
           </div>
         </CardContent>
       </Card>
