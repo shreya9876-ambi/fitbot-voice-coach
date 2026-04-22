@@ -111,6 +111,17 @@ function ProgressPage() {
   const weeklyWaterPct = Math.min(100, Math.round((weeklyWaterAvg / Math.max(1, waterGoal)) * 100));
   const daysActive = logs.filter((l) => l.workout_completed || l.water_ml > 0).length;
 
+  // Hydration streak (consecutive days hitting water goal, ending today/yesterday)
+  let hydrationStreak = 0;
+  for (let i = 0; i < 365; i++) {
+    const d = format(addDays(new Date(), -i), "yyyy-MM-dd");
+    if ((map.get(d)?.water_ml ?? 0) >= waterGoal) hydrationStreak++;
+    else break;
+  }
+  const bestWaterDay = weekData.reduce((best, d) => (d.water > best.water ? d : best), weekData[0]);
+  const totalWorkouts30d = logs.filter((l) => l.workout_completed).length;
+  const totalWater30d = logs.reduce((s, l) => s + (l.water_ml ?? 0), 0);
+
   return (
     <div className="space-y-6">
       <div>
