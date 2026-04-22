@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { Mic, MicOff, Send, Sparkles, Bot, User as UserIcon } from "lucide-react";
+import { Mic, MicOff, Send, Sparkles, Bot, User as UserIcon, Volume2, VolumeX } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
@@ -16,11 +16,11 @@ export const Route = createFileRoute("/_app/chat")({
 type Msg = { role: "user" | "assistant"; content: string };
 
 const QUESTIONS = [
-  { key: "days_per_week", q: "How many days per week can you work out? (1-7)" },
-  { key: "goal", q: "What is your main fitness goal? (weight loss, muscle gain, maintenance, endurance)" },
-  { key: "equipment", q: "What equipment do you have at home? (e.g. dumbbells, resistance bands, none, full gym)" },
-  { key: "water_goal_ml", q: "What's your daily water intake goal in ml? (e.g. 2500)" },
-  { key: "protein_intake", q: "Do you focus on protein intake? (yes / no)" },
+  { key: "days_per_week", q: "To begin, how many days per week are you able to commit to training? Please answer with a number between one and seven." },
+  { key: "goal", q: "Thank you. What is your primary fitness objective? For example: weight loss, muscle gain, general maintenance, or endurance." },
+  { key: "equipment", q: "Understood. What equipment do you have available? You may mention items such as dumbbells, resistance bands, a full gym, or none." },
+  { key: "water_goal_ml", q: "Noted. What is your target daily water intake, in millilitres? A typical range is between two thousand and three thousand." },
+  { key: "protein_intake", q: "Finally, do you actively prioritise protein intake in your diet? Please answer yes or no." },
 ] as const;
 
 type AnswerKey = typeof QUESTIONS[number]["key"];
