@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { format, startOfWeek, addDays } from "date-fns";
-import { Droplet, Check, Flame, Plus, Minus } from "lucide-react";
+import { Droplet, Check, Flame, Plus, Minus, Trophy, Target, TrendingUp, Calendar } from "lucide-react";
 import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip as RTooltip, Cell } from "recharts";
 import { toast } from "sonner";
 import { useAuth } from "@/hooks/use-auth";
@@ -9,6 +9,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
+import { Progress } from "@/components/ui/progress";
+import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_app/progress")({
   component: ProgressPage,
