@@ -111,6 +111,17 @@ function ProgressPage() {
   const weeklyWaterPct = Math.min(100, Math.round((weeklyWaterAvg / Math.max(1, waterGoal)) * 100));
   const daysActive = logs.filter((l) => l.workout_completed || l.water_ml > 0).length;
 
+  // Hydration streak (consecutive days hitting water goal, ending today/yesterday)
+  let hydrationStreak = 0;
+  for (let i = 0; i < 365; i++) {
+    const d = format(addDays(new Date(), -i), "yyyy-MM-dd");
+    if ((map.get(d)?.water_ml ?? 0) >= waterGoal) hydrationStreak++;
+    else break;
+  }
+  const bestWaterDay = weekData.reduce((best, d) => (d.water > best.water ? d : best), weekData[0]);
+  const totalWorkouts30d = logs.filter((l) => l.workout_completed).length;
+  const totalWater30d = logs.reduce((s, l) => s + (l.water_ml ?? 0), 0);
+
   return (
     <div className="space-y-6">
       <div>
@@ -124,6 +135,14 @@ function ProgressPage() {
         <StatTile icon={Trophy} label="Longest streak" value={`${longestStreak}d`} hint="Personal best" tone="text-yellow-500" />
         <StatTile icon={Target} label="Workouts / week" value={`${workoutsThisWeek}/${weeklyWorkoutGoal}`} hint={`${workoutPct}% of goal`} tone="text-primary" />
         <StatTile icon={Calendar} label="Active days" value={`${daysActive}`} hint="Last 30 days" tone="text-success" />
+      </div>
+
+      {/* Secondary stats */}
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        <StatTile icon={Droplet} label="Hydration streak" value={`${hydrationStreak}d`} hint="Goal hit in a row" tone="text-primary" />
+        <StatTile icon={Trophy} label="Best water day" value={`${bestWaterDay?.water ?? 0}ml`} hint={`${bestWaterDay?.day ?? "—"} this week`} tone="text-cyan-500" />
+        <StatTile icon={Check} label="30-day workouts" value={`${totalWorkouts30d}`} hint="Sessions logged" tone="text-success" />
+        <StatTile icon={Droplet} label="30-day water" value={`${(totalWater30d / 1000).toFixed(1)}L`} hint="Total intake" tone="text-blue-500" />
       </div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -204,10 +223,11 @@ function ProgressPage() {
           </div>
           <div>
             <div className="mb-1 flex items-center justify-between text-xs">
-              <span className="text-muted-foreground">Avg. daily water</span>
-              <span className="font-medium tabular-nums">{weeklyWaterAvg} / {waterGoal} ml ({weeklyWaterPct}%)</span>
+              <span className="text-muted-foreground">Consistency rate</span>
+              <span className="font-medium tabular-nums">{Math.round((daysActive / 30) * 100)}%</span>
             </div>
-            <Progress value={weeklyWaterPct} className="h-2" />
+            <Progress value={Math.round((daysActive / 30) * 100)} className="h-2" />
+            <p className="mt-1 text-xs text-muted-foreground">{daysActive} active days in the last 30</p>
           </div>
         </CardContent>
       </Card>
