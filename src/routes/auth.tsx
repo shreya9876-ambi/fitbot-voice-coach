@@ -28,7 +28,7 @@ function AuthPage() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    if (!loading && user) router.navigate({ to: "/dashboard" });
+    if (!loading && user) router.navigate({ to: "/progress" });
   }, [user, loading, router]);
 
   const handleSignIn = async (e: React.FormEvent) => {
@@ -44,7 +44,7 @@ function AuthPage() {
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     setBusy(false);
     if (error) toast.error(error.message);
-    else router.navigate({ to: "/dashboard" });
+    else router.navigate({ to: "/progress" });
   };
 
   const handleSignUp = async (e: React.FormEvent) => {
@@ -69,7 +69,7 @@ function AuthPage() {
     if (error) toast.error(error.message);
     else {
       toast.success("Welcome to FitBot!");
-      router.navigate({ to: "/dashboard" });
+      router.navigate({ to: "/progress" });
     }
   };
 
