@@ -1,20 +1,17 @@
-import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
-import { useEffect } from "react";
-import { Activity, Mic, Sparkles, TrendingUp } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Activity, Mic, Sparkles, TrendingUp, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/use-auth";
+import robotHero from "@/assets/fitbot-robot.jpg";
 
 export const Route = createFileRoute("/")({
   component: Landing,
 });
 
 function Landing() {
-  const { user, loading } = useAuth();
-  const router = useRouter();
-
-  useEffect(() => {
-    if (!loading && user) router.navigate({ to: "/dashboard" });
-  }, [user, loading, router]);
+  const { user } = useAuth();
+  const primaryHref = user ? "/progress" : "/auth";
+  const primaryLabel = user ? "Open dashboard" : "Get started free";
 
   return (
     <div className="min-h-screen bg-background">
@@ -26,29 +23,45 @@ function Landing() {
           <span className="text-lg font-semibold tracking-tight">FitBot</span>
         </div>
         <Button asChild variant="ghost" size="sm">
-          <Link to="/auth">Sign in</Link>
+          <Link to={user ? "/progress" : "/auth"}>{user ? "Dashboard" : "Sign in"}</Link>
         </Button>
       </header>
 
-      <section className="mx-auto max-w-4xl px-4 py-20 text-center">
-        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card/50 px-3 py-1 text-xs font-medium text-muted-foreground">
-          <Sparkles className="h-3 w-3 text-primary" />
-          AI-powered fitness coaching
+      <section className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 py-16 md:grid-cols-2 md:py-24">
+        <div className="text-center md:text-left">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card/50 px-3 py-1 text-xs font-medium text-muted-foreground">
+            <Sparkles className="h-3 w-3 text-primary" />
+            AI-powered fitness coaching
+          </div>
+          <h1 className="text-balance bg-gradient-primary bg-clip-text text-5xl font-bold tracking-tight text-transparent md:text-6xl lg:text-7xl">
+            Meet FitBot — your personal AI coach
+          </h1>
+          <p className="mx-auto mt-6 max-w-xl text-pretty text-lg text-muted-foreground md:mx-0">
+            FitBot listens, learns, and builds custom weekly workout & wellness plans tailored to your goals,
+            equipment, and lifestyle. Track progress hands-free with voice.
+          </p>
+          <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row md:justify-start">
+            <Button asChild size="lg" className="bg-gradient-primary text-primary-foreground shadow-glow">
+              <Link to={primaryHref}>
+                {primaryLabel} <ArrowRight className="h-4 w-4" />
+              </Link>
+            </Button>
+            {!user && (
+              <Button asChild size="lg" variant="outline">
+                <Link to="/auth">Sign in</Link>
+              </Button>
+            )}
+          </div>
         </div>
-        <h1 className="text-balance bg-gradient-primary bg-clip-text text-5xl font-bold tracking-tight text-transparent md:text-7xl">
-          Your personal AI fitness coach
-        </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-pretty text-lg text-muted-foreground">
-          FitBot listens, learns, and builds custom weekly workout & wellness plans tailored to your goals,
-          equipment, and lifestyle. Track progress hands-free with voice.
-        </p>
-        <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Button asChild size="lg" className="bg-gradient-primary text-primary-foreground shadow-glow">
-            <Link to="/auth">Get started free</Link>
-          </Button>
-          <Button asChild size="lg" variant="outline">
-            <Link to="/auth">Sign in</Link>
-          </Button>
+        <div className="relative mx-auto w-full max-w-md md:max-w-none">
+          <div className="absolute inset-0 -z-10 bg-gradient-primary opacity-20 blur-3xl" />
+          <img
+            src={robotHero}
+            alt="FitBot — friendly futuristic fitness robot mascot flexing its arm"
+            width={1024}
+            height={1024}
+            className="mx-auto w-full rounded-3xl border border-border/60 bg-card/30 shadow-glow"
+          />
         </div>
       </section>
 
