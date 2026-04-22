@@ -137,6 +137,14 @@ function ProgressPage() {
         <StatTile icon={Calendar} label="Active days" value={`${daysActive}`} hint="Last 30 days" tone="text-success" />
       </div>
 
+      {/* Secondary stats */}
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        <StatTile icon={Droplet} label="Hydration streak" value={`${hydrationStreak}d`} hint="Goal hit in a row" tone="text-primary" />
+        <StatTile icon={Trophy} label="Best water day" value={`${bestWaterDay?.water ?? 0}ml`} hint={`${bestWaterDay?.day ?? "—"} this week`} tone="text-cyan-500" />
+        <StatTile icon={Check} label="30-day workouts" value={`${totalWorkouts30d}`} hint="Sessions logged" tone="text-success" />
+        <StatTile icon={Droplet} label="30-day water" value={`${(totalWater30d / 1000).toFixed(1)}L`} hint="Total intake" tone="text-blue-500" />
+      </div>
+
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <Card className="bg-gradient-card">
           <CardHeader className="pb-2">
