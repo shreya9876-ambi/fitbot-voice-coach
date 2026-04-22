@@ -1,15 +1,14 @@
 import { Link, useRouter, useLocation } from "@tanstack/react-router";
-import { Activity, LayoutDashboard, MessageSquare, CalendarDays, TrendingUp, User, LogOut } from "lucide-react";
+import { Activity, MessageSquare, CalendarDays, TrendingUp, User, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 import type { ReactNode } from "react";
 
 const navItems = [
-  { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { to: "/progress", label: "Dashboard", icon: TrendingUp },
   { to: "/chat", label: "Chatbot", icon: MessageSquare },
   { to: "/plan", label: "Weekly Plan", icon: CalendarDays },
-  { to: "/progress", label: "Progress", icon: TrendingUp },
   { to: "/profile", label: "Profile", icon: User },
 ] as const;
 
@@ -26,7 +25,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div className="min-h-screen bg-background">
       <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4">
-          <Link to="/dashboard" className="flex items-center gap-2">
+          <Link to="/" className="flex items-center gap-2">
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-primary shadow-glow">
               <Activity className="h-5 w-5 text-primary-foreground" />
             </div>
